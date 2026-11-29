@@ -5,7 +5,7 @@ use tokio::sync::mpsc;
 
 // Debug is implemented by hand, since a derive would require C: Debug
 #[derive(Error)]
-pub(crate) enum BackgroundServiceHandleError<C> {
+pub enum BackgroundServiceHandleError<C> {
     #[error("mpsc Send error: {0}")]
     SendError(#[from] mpsc::error::SendError<C>),
 }
@@ -19,18 +19,18 @@ impl<C> fmt::Debug for BackgroundServiceHandleError<C> {
 }
 
 #[derive(Debug, Clone)]
-pub(crate) struct OnSendErrorPanic;
+pub struct OnSendErrorPanic;
 
 #[derive(Debug, Clone)]
-pub(crate) struct OnSendErrorResult;
+pub struct OnSendErrorResult;
 
-pub(crate) trait OnSendError {}
+pub trait OnSendError {}
 impl OnSendError for OnSendErrorPanic {}
 impl OnSendError for OnSendErrorResult {}
 
 // Clone and Debug are implemented by hand, since a derive would require C and O to implement
 // them, while mpsc::Sender<C> implements both for any C
-pub(crate) struct BackgroundServiceHandle<C, O: OnSendError> {
+pub struct BackgroundServiceHandle<C, O: OnSendError> {
     tx: mpsc::Sender<C>,
     on_error: PhantomData<O>,
 }
@@ -53,7 +53,7 @@ impl<C, O: OnSendError> fmt::Debug for BackgroundServiceHandle<C, O> {
 }
 
 impl<C, O: OnSendError> BackgroundServiceHandle<C, O> {
-    pub(crate) fn new(channel_size: usize) -> (Self, mpsc::Receiver<C>) {
+    pub fn new(channel_size: usize) -> (Self, mpsc::Receiver<C>) {
         let (tx, rx) = mpsc::channel::<C>(channel_size);
         (
             Self {
@@ -66,7 +66,7 @@ impl<C, O: OnSendError> BackgroundServiceHandle<C, O> {
 }
 
 impl<C> BackgroundServiceHandle<C, OnSendErrorPanic> {
-    pub(crate) async fn send(&self, command: C) {
+    pub async fn send(&self, command: C) {
         self.tx
             .send(command)
             .await
@@ -75,7 +75,7 @@ impl<C> BackgroundServiceHandle<C, OnSendErrorPanic> {
 }
 
 impl<C> BackgroundServiceHandle<C, OnSendErrorResult> {
-    pub(crate) async fn send(&self, command: C) -> Result<(), BackgroundServiceHandleError<C>> {
+    pub async fn send(&self, command: C) -> Result<(), BackgroundServiceHandleError<C>> {
         self.tx.send(command).await?;
         Ok(())
     }

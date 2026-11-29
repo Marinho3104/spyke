@@ -4,7 +4,7 @@ use tokio_util::{
     codec::{Decoder, Encoder, LengthDelimitedCodec},
 };
 
-use crate::network::{
+use crate::{
     framing::{
         frame::{Frame, FrameError},
         frame_headers::MessageId,
@@ -135,7 +135,7 @@ impl Encoder<Message> for Codec {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::network::{
+    use crate::{
         framing::frame_headers::FragmentInfo,
         protocol::{
             conversation_id::ConversationId,

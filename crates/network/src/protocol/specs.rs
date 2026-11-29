@@ -1,4 +1,4 @@
-use crate::network::protocol::flow::Flow;
+use crate::protocol::flow::Flow;
 use borsh::{BorshDeserialize, BorshSerialize};
 use thiserror::Error;
 

@@ -1,7 +1,7 @@
 use borsh::{BorshDeserialize, BorshSerialize};
 use thiserror::Error;
 
-use crate::network::framing::frame_headers::{FragmentInfo, FrameHeaders, MessageId};
+use crate::framing::frame_headers::{FragmentInfo, FrameHeaders, MessageId};
 
 #[derive(Debug, Clone, PartialEq, BorshSerialize, BorshDeserialize)]
 pub(crate) struct Payload(Vec<u8>);
@@ -99,7 +99,7 @@ impl Frame {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::network::framing::frame_headers::{FragmentInfo, FrameHeaders, MessageId};
+    use crate::framing::frame_headers::{FragmentInfo, FrameHeaders, MessageId};
 
     fn frame_headers() -> FrameHeaders {
         FrameHeaders::new(Some(

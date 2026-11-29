@@ -1,9 +1,12 @@
-[package]
-name = "spyke"
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
 version = "0.1.0"
 edition = "2024"
 
-[dependencies]
+[workspace.dependencies]
 tokio = { version = "1.52.1", features = ["full"] }
 thiserror = "2.0.18"
 tokio-util = { version = "0.7.19", features = ["codec"] }
@@ -11,3 +14,7 @@ futures-util = { version = "0.3.34", features = ["sink"] }
 borsh = { version = "1.8.1", features = ["derive"] }
 tracing = { version = "0.1.44", features = ["release_max_level_warn"] }
 tracing-subscriber = "0.3.23"
+
+spyke-utils = { path = "crates/utils", version = "0.1.0" }
+spyke-network = { path = "crates/network", version = "0.1.0" }
+spyke-consensus = { path = "crates/consensus", version = "0.1.0" }

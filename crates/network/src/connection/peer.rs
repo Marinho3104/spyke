@@ -4,7 +4,7 @@ use thiserror::Error;
 use tokio::{net::TcpStream, sync::mpsc};
 use tokio_util::codec::Framed;
 
-use crate::network::{
+use crate::{
     connection::{
         peer_handle::{PeerHandle, PeerHandleCommand},
         peers_manager_handle::PeersManagerHandle,

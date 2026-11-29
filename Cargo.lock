@@ -317,16 +317,38 @@ dependencies = [
 ]
 
 [[package]]
-name = "spyke"
+name = "spyke-client"
+version = "0.1.0"
+dependencies = [
+ "spyke-consensus",
+ "spyke-network",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
+name = "spyke-consensus"
+version = "0.1.0"
+
+[[package]]
+name = "spyke-network"
 version = "0.1.0"
 dependencies = [
  "borsh",
  "futures-util",
+ "spyke-utils",
  "thiserror",
  "tokio",
  "tokio-util",
  "tracing",
- "tracing-subscriber",
+]
+
+[[package]]
+name = "spyke-utils"
+version = "0.1.0"
+dependencies = [
+ "thiserror",
+ "tokio",
 ]
 
 [[package]]

@@ -1,6 +1,6 @@
 use thiserror::Error;
 
-use crate::network::protocol::{
+use crate::protocol::{
     authentication::State as AuthenticationState,
     disconnect::State as DisconnectState,
     flow::Flow,

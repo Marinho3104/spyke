@@ -1,6 +1,6 @@
 use borsh::{BorshDeserialize, BorshSerialize};
 
-use crate::network::protocol::{
+use crate::protocol::{
     flow::Flow,
     specs::{ContentSpec, Spec, StateSpec, StateSpecError},
 };

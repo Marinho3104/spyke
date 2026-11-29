@@ -1,4 +1,4 @@
-use crate::utils::background_service_handle::{BackgroundServiceHandle, OnSendErrorResult};
+use spyke_utils::background_service_handle::{BackgroundServiceHandle, OnSendErrorResult};
 
 #[derive(Debug)]
 pub(crate) enum PeerHandleCommand {}

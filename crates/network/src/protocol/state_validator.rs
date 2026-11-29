@@ -5,7 +5,7 @@ use std::collections::{
 
 use thiserror::Error;
 
-use crate::network::protocol::{
+use crate::protocol::{
     conversation_id::{ConversationId, ConversationIdParity},
     flow::Flow,
     message::{Message, Protocol},
@@ -148,7 +148,7 @@ impl StateValidator {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::network::protocol::{
+    use crate::protocol::{
         authentication::{Authentication, Content as AuthenticationContent},
         disconnect::Disconnect,
         flow::Flow::{Inbound, Outbound},
