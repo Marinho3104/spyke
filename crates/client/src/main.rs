@@ -1,6 +1,3 @@
-mod network;
-mod utils;
-
 use std::io::IsTerminal;
 
 fn main() {

@@ -1,6 +1,6 @@
 use borsh::{BorshDeserialize, BorshSerialize};
 
-use crate::network::protocol::{
+use crate::protocol::{
     flow::Flow,
     specs::{ContentSpec, Spec, StateSpec, StateSpecError},
 };
@@ -78,7 +78,7 @@ impl StateSpec for State {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::network::protocol::flow::Flow::{Inbound, Outbound};
+    use crate::protocol::flow::Flow::{Inbound, Outbound};
 
     const NO_AUTH: Content = Content::NoAuthentication;
     const UNSUPPORTED: Content = Content::Rejected(RejectionReason::UnsupportedMethod);

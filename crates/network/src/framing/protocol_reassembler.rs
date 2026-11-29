@@ -1,4 +1,4 @@
-use crate::network::{
+use crate::{
     framing::{
         frame::{Frame, Payload},
         frame_headers::{FragmentInfo, MessageId},
@@ -176,7 +176,7 @@ impl ProtocolReassembler {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::network::{
+    use crate::{
         framing::frame_headers::FrameHeaders,
         protocol::{
             conversation_id::ConversationId,

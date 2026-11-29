@@ -1,4 +1,4 @@
-use crate::network::protocol::{
+use crate::protocol::{
     authentication::Authentication, conversation_id::ConversationId, disconnect::Disconnect,
     ping::Ping,
 };

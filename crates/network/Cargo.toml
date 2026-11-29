@@ -1,0 +1,13 @@
+[package]
+name = "spyke-network"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+spyke-utils.workspace = true
+tokio.workspace = true
+thiserror.workspace = true
+tokio-util.workspace = true
+futures-util.workspace = true
+borsh.workspace = true
+tracing.workspace = true
